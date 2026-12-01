@@ -153,6 +153,39 @@
   .services { position:relative; z-index:0; }
   @media (max-width:860px) { .services { grid-template-columns:1fr; } .service { border-right:none; } }
 
+
+  /* behandelingen */
+  .steps { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin-top:3rem; counter-reset:step; border-top:1px solid var(--line); }
+  .step { padding:1.8rem 1.2rem 1.6rem 0; position:relative; }
+  .step::before { counter-increment:step; content:"0" counter(step); display:block; font-family:'Bodoni Moda',serif; font-size:2.4rem; line-height:1; margin-bottom:.8rem; }
+  .step::after { content:""; position:absolute; top:-4px; left:0; width:7px; height:7px; border-radius:50%; background:var(--white); }
+  .step b { display:block; font-weight:500; font-size:.72rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:.3rem; }
+  .step span { font-size:.88rem; color:var(--grey); }
+  @media (max-width:860px) { .steps { grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px) { .steps { grid-template-columns:1fr; } }
+
+  .lengths { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:4rem; }
+  .length { border:1px solid var(--line); padding:2.2rem 1.8rem; text-align:center; transition:background .5s, color .5s; }
+  .length:hover { background:var(--white); color:var(--black); }
+  .length h3 { font-family:'Bodoni Moda',serif; font-weight:400; font-size:2.6rem; line-height:1.1; }
+  .length p { font-size:.88rem; margin-top:.6rem; opacity:.75; }
+  @media (max-width:860px) { .lengths { grid-template-columns:1fr; } }
+
+  .menu-list { display:grid; grid-template-columns:1fr 1fr; gap:0 4rem; margin-top:4rem; }
+  .menu-list h3 { grid-column:1/-1; font-family:'Allura',cursive; font-weight:400; font-size:2.6rem; margin-bottom:.6rem; }
+  .menu-item { display:flex; align-items:baseline; gap:.8rem; padding:1rem 0; border-bottom:1px solid var(--line); font-family:'Bodoni Moda',serif; font-size:1.25rem; }
+  .menu-item small { margin-left:auto; font-family:'Montserrat'; font-size:.68rem; letter-spacing:2px; color:var(--grey); text-transform:uppercase; white-space:nowrap; }
+  @media (max-width:860px) { .menu-list { grid-template-columns:1fr; } }
+
+  .team { display:flex; flex-wrap:wrap; gap:1rem; margin-top:4rem; align-items:center; }
+  .team .label { margin-right:1rem; }
+  .team span.name { font-family:'Allura',cursive; font-size:2.4rem; border:1px solid var(--line); border-radius:60px; padding:.2rem 1.8rem .5rem; }
+
+  .notes { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:4rem; }
+  .note { border-left:1px solid var(--white); padding:.4rem 0 .4rem 1.4rem; font-size:.92rem; }
+  .note b { display:block; font-weight:500; font-size:.7rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:.3rem; }
+  @media (max-width:860px) { .notes { grid-template-columns:1fr; } }
+
   /* band */
   .band { position:relative; height:85vh; overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; }
   .band .bg { position:absolute; inset:-25% 0; background:url(img/gevel.jpg) center/cover; filter:grayscale(1) brightness(.38); will-change:transform; }
@@ -232,6 +265,7 @@
   <ul>
     <li><a href="#over">Angela</a></li>
     <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#behandelingen">Boeken</a></li>
     <li><a href="#werk">Werk</a></li>
     <li><a href="#producten">Producten</a></li>
     <li><a href="#bezoek">Bezoek</a></li>
@@ -243,6 +277,7 @@
 <div class="menu" id="menu">
   <a href="#over">Angela</a>
   <a href="#diensten">Diensten</a>
+  <a href="#behandelingen">Zo boek je</a>
   <a href="#werk">Haar <em>werk</em></a>
   <a href="#producten">Producten</a>
   <a href="#bezoek">Bezoek</a>
@@ -286,17 +321,59 @@
   <div class="services reveal d1">
     <a class="service" href="https://customer.optios.net/4773/booking/menu" target="_blank" rel="noopener">
       <span class="num">01</span><span class="go">&rarr;</span>
-      <h3>Dames</h3><p>Knippen, kleuren, balayage en verzorging op maat.</p>
+      <h3>Dames</h3><p>Snit, kleur, lokken en brushing, voor kort, medium of lang haar.</p>
     </a>
     <a class="service" href="https://customer.optios.net/4773/booking/menu" target="_blank" rel="noopener">
       <span class="num">02</span><span class="go">&rarr;</span>
-      <h3>Heren</h3><p>Een strakke snit en advies voor thuis.</p>
+      <h3>Heren</h3><p>Een snit op maat en advies voor thuis.</p>
     </a>
     <a class="service" href="https://customer.optios.net/4773/booking/menu" target="_blank" rel="noopener">
       <span class="num">03</span><span class="go">&rarr;</span>
-      <h3>Kinderen</h3><p>Rustig en met geduld, zodat ze graag terugkomen.</p>
+      <h3>Kinderen</h3><p>Ook de kleinsten zijn welkom in de stoel.</p>
     </a>
   </div>
+</section>
+
+<section id="behandelingen" style="padding-top:0">
+  <p class="label reveal">Zo werkt boeken</p>
+  <h2 class="reveal"><span class="line-mask"><span>In vijf <em>stappen</em></span></span></h2>
+  <p class="lead reveal d1">Weet op voorhand wat je kiest, dan ben je in een minuut klaar.</p>
+  <div class="steps reveal d1">
+    <div class="step"><b>Wie</b><span>Dames, heren of kinderen</span></div>
+    <div class="step"><b>Lengte</b><span>Kort, medium of lang haar</span></div>
+    <div class="step"><b>Behandeling</b><span>Snit, kleur, lokken of brushing</span></div>
+    <div class="step"><b>Kapster</b><span>Angela, Stephanie, Anna of geen voorkeur</span></div>
+    <div class="step"><b>Datum</b><span>Kies een vrij moment en vul je gegevens in</span></div>
+  </div>
+
+  <div class="lengths">
+    <div class="length reveal"><h3>Kort</h3><p>Oren vrij of net over het oor. Denk aan pixie of een korte coupe.</p></div>
+    <div class="length reveal d1"><h3>Medium</h3><p>Tussen kin en schouders.</p></div>
+    <div class="length reveal d2"><h3>Lang</h3><p>Tot over de schouders.</p></div>
+  </div>
+
+  <div class="menu-list reveal">
+    <h3>Behandelingen</h3>
+    <div class="menu-item">Snit &amp; brushing</div>
+    <div class="menu-item">Kleur + snit &amp; brushing</div>
+    <div class="menu-item">Kleur &amp; brushing</div>
+    <div class="menu-item">Lokken + snit &amp; brushing</div>
+    <div class="menu-item">Lokken &amp; brushing</div>
+    <div class="menu-item">Kleuring uitgroei en lengtes</div>
+    <div class="menu-item">Brushing<small>kort of medium</small></div>
+    <div class="menu-item">Snit<small>per haarlengte</small></div>
+  </div>
+
+  <div class="team reveal">
+    <p class="label">Het team</p>
+    <span class="name">Angela</span><span class="name">Stephanie</span><span class="name">Anna</span>
+  </div>
+
+  <div class="notes reveal">
+    <div class="note"><b>Jaarlijks verlof</b>Van 19 juli tot 3 augustus is het salon gesloten.</div>
+    <div class="note"><b>Afspraak niet haalbaar?</b>Verwittig op tijd. Bij het niet nakomen van een afspraak zonder verwittiging wordt een schadevergoeding aangerekend.</div>
+  </div>
+  <a href="https://customer.optios.net/4773/booking/menu" target="_blank" rel="noopener" class="btn magnetic reveal">Start je boeking <span class="arrow">&rarr;</span></a>
 </section>
 
 <div class="band">
